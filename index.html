@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Кулинарный блокнот Олечки</title>
+<meta name="description" content="Три книги домашних рецептов Олечки для родных и близких. Читайте онлайн или скачивайте в PDF.">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="book.svg">
+<body id="top">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></symbol>
+</svg>
+<header><div class="wrap">
+<a href="#top" class="brand"><img src="book.svg" width="40" height="40" alt="">Семейные рецепты</a>
+<button id="share"><svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4m-6.8 7 6.8 4"/></svg>Поделиться</button>
+<span role="status"></span>
+</div></header>
+<main>
+<section class="wrap intro">
+<div><h1>Кулинарный<br>блокнот <em>Олечки</em></h1>
+<p>Три книги домашних рецептов<br>для родных и близких</p>
+<a class="button" href="#books">К книгам <svg><use href="#arrow"/></svg></a></div>
+<img class="art" src="journal.webp" width="1536" height="1024" alt="">
+</section>
+<section id="books" class="wrap">
+<h2>Коллекция книг</h2>
+<div class="grid">
+<article>
+<a class="cover" href="books/book-1.pdf" target="_blank" rel="noopener" aria-label="Открыть книгу 1 в новой вкладке"><img width="1100" height="778" src="cover-1.jpg" alt="Кулинарный блокнот Оли"></a>
+<h3>Книга первая</h3>
+<p>137 страниц · 68,8 МБ</p>
+<a class="button" href="books/book-1.pdf" download="Кулинарный блокнот Олечки — Книга 1.pdf" aria-label="Скачать книгу 1 в PDF"><svg><use href="#download"/></svg>Скачать PDF</a>
+</article>
+<article>
+<a class="cover" href="books/book-2.pdf" target="_blank" rel="noopener" aria-label="Открыть книгу 2 в новой вкладке"><img width="1100" height="778" src="cover-2.jpg" alt="Кулинарный блокнот Олечки"></a>
+<h3>Книга вторая</h3>
+<p>45 страниц · 23,6 МБ</p>
+<a class="button" href="books/book-2.pdf" download="Кулинарный блокнот Олечки — Книга 2.pdf" aria-label="Скачать книгу 2 в PDF"><svg><use href="#download"/></svg>Скачать PDF</a>
+</article>
+<article>
+<a class="cover" href="books/book-3.pdf" target="_blank" rel="noopener" aria-label="Открыть книгу 3 в новой вкладке"><img width="1100" height="778" src="cover-3.jpg" alt="Кулинарный блокнот Олечки"></a>
+<h3>Книга третья</h3>
+<p>40 страниц · 84,0 МБ</p>
+<a class="button" href="books/book-3.pdf" download="Кулинарный блокнот Олечки — Книга 3.pdf" aria-label="Скачать книгу 3 в PDF"><svg><use href="#download"/></svg>Скачать PDF</a>
+</article>
+</div></section></main>
+<footer class="wrap"><em>С любовью для родных и близких</em><a href="#top">Наверх <svg><use href="#arrow"/></svg></a></footer>
+<script>
+const statusText=document.querySelector('[role=status]')
+let timer
+document.querySelector('#share').onclick=async()=>{
+  const url=location.href.split('#')[0]
+  try {
+    if(navigator.share) return await navigator.share({title:document.title,url})
+    await navigator.clipboard.writeText(url)
+    statusText.textContent='Ссылка скопирована'
+    clearTimeout(timer)
+    timer=setTimeout(()=>statusText.textContent='',2500)
+  } catch(e) {
+    if(e.name!=='AbortError') prompt('Скопируйте ссылку',url)
+  }
+}
+</script>
+</body></html>
