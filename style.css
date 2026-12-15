@@ -55,3 +55,18 @@ footer{font-size:16px;gap:20px}
 .backup:not([hidden]){display:block;margin:14px auto 0;width:fit-content;font:14px Arial,sans-serif;text-decoration:underline;color:var(--wine)}
 .backup[hidden]{display:none}
 .button[aria-busy]{cursor:progress}
+.intro .notes-link{margin-left:20px;color:var(--wine);font:16px Arial,sans-serif;text-decoration:underline;text-underline-offset:4px;vertical-align:middle}
+.intro .button{vertical-align:middle}
+#notes{scroll-margin:20px;text-align:center}
+#notes article{display:flex;justify-content:center;align-items:center;gap:7%;margin:40px auto 64px}
+#notes .cover{width:210px;border:1px solid var(--line)}
+#notes article div{max-width:390px}
+#notes h3{font-size:38px;margin:0 0 16px}
+#notes .summary{font:18px/1.55 Georgia,serif;color:#56473e}
+@media(max-width:740px){
+#notes article{flex-direction:column;gap:30px;margin:28px auto 46px}
+#notes h2{font-size:clamp(23px,6.8vw,30px);gap:8px}
+#notes h3{font-size:32px}
+.intro .notes-link{margin-left:12px;font-size:15px}
+.intro .button{padding:0 18px;gap:10px}
+}

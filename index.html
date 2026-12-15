@@ -4,8 +4,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Кулинарный блокнот Олечки</title>
-<meta name="description" content="Три книги домашних рецептов Олечки для родных и близких. Читайте онлайн или скачивайте в PDF.">
-<link rel="stylesheet" href="style.css">
+<meta name="description" content="Три кулинарных блокнота Олечки и сборник «Торты и десерты» с пометками Оли. Читайте онлайн или скачивайте в PDF.">
+<link rel="stylesheet" href="style.css?v=notes">
 <link rel="icon" href="book.svg">
 <body id="top">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -20,8 +20,8 @@
 <main>
 <section class="wrap intro">
 <div><h1>Кулинарный<br>блокнот <em>Олечки</em></h1>
-<p>Три книги домашних рецептов<br>для родных и близких</p>
-<a class="button" href="#books">К книгам <svg><use href="#arrow"/></svg></a></div>
+<p>Домашние рецепты<br>для родных и близких</p>
+<a class="button" href="#books">К книгам <svg><use href="#arrow"/></svg></a><a href="#notes" class="notes-link">Торты и десерты</a></div>
 <img class="art" src="journal.webp" width="1536" height="1024" alt="">
 </section>
 <section id="books" class="wrap">
@@ -45,7 +45,20 @@
 <p>40 страниц · 84,0 МБ</p>
 <a class="button" href="books/book-3.pdf" data-disk="https://disk.yandex.ru/i/eC4aQ4_C17-uDQ" download="Кулинарный блокнот Олечки — Книга 3.pdf" aria-label="Скачать книгу 3 в PDF"><svg><use href="#download"/></svg>Скачать PDF</a>
 </article>
-</div></section></main>
+</div></section>
+<section id="notes" class="wrap">
+<h2>Рецепты с пометками Оли</h2>
+<article>
+<a class="cover" href="books/desserts.pdf" target="_blank" rel="noopener" aria-label="Открыть «Торты и десерты» в новой вкладке"><img src="desserts.jpg" width="637" height="900" alt="Оглавление сборника «Торты и десерты»"></a>
+<div>
+<h3>Торты <em>и десерты</em></h3>
+<p class="summary">Бисквиты, начинки, глазури, капкейки и зефир. В оглавлении можно выбрать раздел и сразу перейти к рецепту.</p>
+<p>70 страниц · 361 КБ</p>
+<a class="button" href="books/desserts.pdf" data-disk="https://disk.yandex.ru/d/WcRpiYPhCz6Bdw" download="Торты и десерты — рецепты с пометками Оли.pdf" aria-label="Скачать «Торты и десерты» в PDF"><svg><use href="#download"/></svg>Скачать PDF</a>
+</div>
+</article>
+</section>
+</main>
 <footer class="wrap"><em>Для родных и близких</em><a href="#top">Наверх <svg><use href="#arrow"/></svg></a></footer>
 <script>
 for(const button of document.querySelectorAll('a[data-disk]')){
