@@ -31,23 +31,59 @@
 <a class="cover" href="books/book-1.pdf" target="_blank" rel="noopener" aria-label="Открыть книгу 1 в новой вкладке"><img width="1100" height="778" src="cover-1.jpg" alt="Кулинарный блокнот Оли"></a>
 <h3>Книга первая</h3>
 <p>137 страниц · 68,8 МБ</p>
-<a class="button" href="books/book-1.pdf" download="Кулинарный блокнот Олечки — Книга 1.pdf" aria-label="Скачать книгу 1 в PDF"><svg><use href="#download"/></svg>Скачать PDF</a>
+<a class="button" href="books/book-1.pdf" data-disk="https://disk.yandex.ru/i/IDYQa-kO3Bs7tQ" download="Кулинарный блокнот Олечки — Книга 1.pdf" aria-label="Скачать книгу 1 в PDF"><svg><use href="#download"/></svg>Скачать PDF</a>
 </article>
 <article>
 <a class="cover" href="books/book-2.pdf" target="_blank" rel="noopener" aria-label="Открыть книгу 2 в новой вкладке"><img width="1100" height="778" src="cover-2.jpg" alt="Кулинарный блокнот Олечки"></a>
 <h3>Книга вторая</h3>
 <p>45 страниц · 23,6 МБ</p>
-<a class="button" href="books/book-2.pdf" download="Кулинарный блокнот Олечки — Книга 2.pdf" aria-label="Скачать книгу 2 в PDF"><svg><use href="#download"/></svg>Скачать PDF</a>
+<a class="button" href="books/book-2.pdf" data-disk="https://disk.yandex.ru/i/QHuhAGmdU_I9fg" download="Кулинарный блокнот Олечки — Книга 2.pdf" aria-label="Скачать книгу 2 в PDF"><svg><use href="#download"/></svg>Скачать PDF</a>
 </article>
 <article>
 <a class="cover" href="books/book-3.pdf" target="_blank" rel="noopener" aria-label="Открыть книгу 3 в новой вкладке"><img width="1100" height="778" src="cover-3.jpg" alt="Кулинарный блокнот Олечки"></a>
 <h3>Книга третья</h3>
 <p>40 страниц · 84,0 МБ</p>
-<a class="button" href="books/book-3.pdf" download="Кулинарный блокнот Олечки — Книга 3.pdf" aria-label="Скачать книгу 3 в PDF"><svg><use href="#download"/></svg>Скачать PDF</a>
+<a class="button" href="books/book-3.pdf" data-disk="https://disk.yandex.ru/i/eC4aQ4_C17-uDQ" download="Кулинарный блокнот Олечки — Книга 3.pdf" aria-label="Скачать книгу 3 в PDF"><svg><use href="#download"/></svg>Скачать PDF</a>
 </article>
 </div></section></main>
 <footer class="wrap"><em>Для родных и близких</em><a href="#top">Наверх <svg><use href="#arrow"/></svg></a></footer>
 <script>
+for(const button of document.querySelectorAll('a[data-disk]')){
+  const backup=document.createElement('a')
+  backup.href=button.href
+  backup.download=button.download
+  backup.textContent='Скачать с GitHub'
+  backup.className='backup'
+  backup.hidden=true
+  button.after(backup)
+
+  button.addEventListener('click',async event=>{
+    if(event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
+    event.preventDefault()
+    if(button.hasAttribute('aria-busy')) return
+    button.setAttribute('aria-busy','true')
+    const label=button.lastChild
+    label.textContent='Подготовка…'
+    const controller=new AbortController()
+    const timeout=setTimeout(()=>controller.abort(),6000)
+    try{
+      const api=new URL('https://cloud-api.yandex.net/v1/disk/public/resources/download')
+      api.searchParams.set('public_key',button.dataset.disk)
+      const response=await fetch(api,{signal:controller.signal,cache:'no-store'})
+      if(!response.ok) throw new Error('Disk unavailable')
+      const url=new URL((await response.json()).href)
+      if(url.protocol!=='https:' || !url.hostname.endsWith('.yandex.ru')) throw new Error('Unexpected URL')
+      location.assign(url.href)
+    }catch{
+      backup.click()
+    }finally{
+      clearTimeout(timeout)
+      button.removeAttribute('aria-busy')
+      label.textContent='Скачать PDF'
+      backup.hidden=false
+    }
+  })
+}
 const statusText=document.querySelector('[role=status]')
 let timer
 document.querySelector('#share').onclick=async()=>{
