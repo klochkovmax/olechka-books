@@ -73,7 +73,11 @@ for(const button of document.querySelectorAll('a[data-disk]')){
       if(!response.ok) throw new Error('Disk unavailable')
       const url=new URL((await response.json()).href)
       if(url.protocol!=='https:' || !url.hostname.endsWith('.yandex.ru')) throw new Error('Unexpected URL')
-      location.assign(url.href)
+      const link=document.createElement('a')
+      link.href=url.href
+      link.rel='noreferrer'
+      link.referrerPolicy='no-referrer'
+      link.click()
     }catch{
       backup.click()
     }finally{
